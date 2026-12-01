@@ -24,17 +24,31 @@
         @endif
 
         <!-- Topo: Título da Seção e Introdução -->
-        <div class="flex flex-col gap-2 border-b border-zinc-800/80 pb-6">
-            <div class="flex items-center gap-2">
-                <span class="inline-flex h-2.5 w-2.5 rounded-full bg-brand-400 animate-pulse"></span>
-                <span class="text-xs font-semibold uppercase tracking-wider text-brand-300">Conteúdo Gratuito</span>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-zinc-800/80 pb-6">
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex h-2.5 w-2.5 rounded-full bg-brand-400 animate-pulse"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-300">Conteúdo Gratuito</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                    Aulas do Clube Full-Stack
+                </h1>
+                <p class="text-sm sm:text-base text-zinc-400 max-w-2xl">
+                    Explore nossas videoaulas publicadas no YouTube. Assista diretamente na plataforma clicando em qualquer aula.
+                </p>
             </div>
-            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                Aulas do Clube Full-Stack
-            </h1>
-            <p class="text-sm sm:text-base text-zinc-400 max-w-2xl">
-                Explore nossas videoaulas publicadas no YouTube. Assista diretamente na plataforma clicando em qualquer aula.
-            </p>
+
+            @if (auth()->user()?->is_admin)
+                <a
+                    href="{{ Route::has('lessons.create') ? route('lessons.create') : '#' }}"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand/20 hover:bg-brand-600 active:bg-brand-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-zinc-950"
+                >
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <span>Cadastrar Aula</span>
+                </a>
+            @endif
         </div>
 
         <!-- Área de Filtros e Busca -->
